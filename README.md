@@ -4,15 +4,17 @@
 </h1>
 
 <p align="center">
-  Photobooth berbasis web untuk mengambil foto, menyusun strip foto, dan membagikan hasilnya langsung dari browser.
+  Ambil foto langsung dari browser, susun menjadi strip foto, lalu unduh atau kirim hasilnya lewat email.
 </p>
 
 ## Fitur utama
 
 - **Studio foto** — Ambil 3, 4, atau 6 foto dengan hitung mundur 3, 5, atau 10 detik. Ganti kamera jika perangkat mendukungnya.
-- **Pratinjau** — Unduh foto satu per satu, ambil ulang satu foto tanpa mengubah pengaturan sesi, atau ulangi seluruh sesi.
+- **Pratinjau** — Periksa hasil foto, ambil ulang satu foto tanpa mengubah pengaturan sesi, atau ulangi seluruh sesi.
 - **Editor** — Pilih dari lima bingkai dan tiga tata letak (vertikal, horizontal, atau kotak). Sesuaikan warna, terapkan filter, lalu tambahkan stiker dan teks.
-- **Hasil akhir** — Unduh strip foto dalam format JPG atau kirim sebagai lampiran email melalui Brevo.
+- **Unduh Foto** — Simpan foto asli satu per satu dari halaman hasil atau unduh strip foto yang sudah diedit dalam format JPG.
+- **Kirim ke Email** — Kirim strip foto sebagai lampiran JPG melalui Brevo. Sesuaikan subjek email dan tambahkan pesan pribadi untuk penerima.
+- **Kirim Penilaian** — Beri nilai 1–5 bintang, pilih alasan, dan tambahkan saran tentang pengalaman menggunakan PhotoCkrek.
 
 ## Menjalankan PhotoCkrek
 
@@ -39,9 +41,20 @@ Buka [http://localhost:8000](http://localhost:8000). Tekan `Ctrl+C` di terminal 
 1. Klik **Mulai Ckrek!** di beranda, lalu pilih **Aktifkan Kamera** dan izinkan akses kamera.
 2. Pilih jumlah foto, waktu hitung mundur, tata letak, dan bingkai. Klik **Mulai Sesi**.
 3. Periksa foto di halaman hasil. Jika satu foto perlu diganti, klik **Ambil Ulang** pada foto tersebut.
-4. Pilih **Lanjut ke Editor**, sesuaikan tampilan, lalu klik **Unduh Foto**. File hasilnya bernama `PhotoCkrek-Memories.jpg`.
+4. Pilih **Lanjut ke Editor**, lalu sesuaikan bingkai, filter, dan tata letak foto.
 
 > Jika kamera tidak muncul, periksa izin kamera di browser. Gunakan `localhost` untuk pengujian di komputer sendiri dan HTTPS saat membuka situs melalui domain hosting.
+
+### Mengunduh foto, mengirim email, dan memberi penilaian
+
+| Tujuan | Langkah |
+| --- | --- |
+| Unduh foto asli | Di halaman hasil, klik ikon unduh di pojok kanan atas foto yang ingin disimpan. |
+| Unduh strip foto | Di editor, klik **Unduh Foto** untuk menyimpan `PhotoCkrek-Memories.jpg`. |
+| Kirim foto lewat email | Di editor, klik **Kirim ke Email**, masukkan alamat penerima, periksa subjek, lalu klik **Kirim Foto**. Nama penerima dan pesan pribadi bersifat opsional. |
+| Kirim penilaian | Formulir muncul saat unduhan dimulai dari editor. Setelah mengirim foto lewat email, kamu juga bisa membukanya lewat **Beri Penilaian** di halaman konfirmasi. Pilih jumlah bintang dan alasan, lalu klik **Kirim Penilaian**. |
+
+Penilaian bersifat opsional. Pilih **Nanti saja** untuk menutup formulir tanpa mengganggu unduhan.
 
 ## Konfigurasi tambahan
 
