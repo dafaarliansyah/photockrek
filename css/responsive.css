@@ -1,0 +1,653 @@
+/* =====================================================
+   RESPONSIVE — dimuat paling akhir
+===================================================== */
+
+@media (max-width: 1024px) {
+    .container {
+        width: min(1160px, calc(100% - 40px));
+    }
+
+    .hero {
+        gap: 30px;
+    }
+
+    .frame-grid {
+        gap: 18px;
+    }
+}
+
+@media (max-width: 850px) {
+    .nav-links {
+        gap: 18px;
+    }
+
+    .hero {
+        gap: 20px;
+    }
+
+    .frame-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .studio-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-card {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 15px;
+    }
+
+    .settings-card > .eyebrow,
+    .settings-card h2,
+    .session-progress,
+    .settings-card .btn,
+    .settings-card .tiny-note {
+        grid-column: 1 / -1;
+    }
+
+    .result-layout,
+    .editor-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .about-layout {
+        gap: 35px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .steps-grid {
+        gap: 14px;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: min(100% - 30px, 1160px);
+    }
+
+    .site-header {
+        height: 70px;
+        padding-inline: 16px;
+    }
+
+    .brand-logo {
+        width: 52px;
+        height: 52px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 69px;
+        left: 0;
+        right: 0;
+        background: rgba(255, 250, 244, .88);
+        -webkit-backdrop-filter: blur(18px) saturate(150%);
+        backdrop-filter: blur(18px) saturate(150%);
+        border-bottom: 1px solid rgba(255, 255, 255, .8);
+        padding: 18px 22px 24px;
+        box-shadow: 0 16px 28px rgba(120, 84, 104, .12);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links > a:not(.btn) {
+        padding: 8px 0;
+    }
+
+    .nav-links .btn {
+        width: 100%;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-block: 20px 30px;
+        gap: 0;
+        min-height: 0;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+    }
+
+    .hero-copy > p {
+        font-size: 16px;
+    }
+
+    .hero-actions {
+        flex-wrap: wrap;
+        gap: 16px 22px;
+    }
+
+    .hero-note {
+        margin-top: 32px;
+    }
+
+    .hero-art {
+        height: 360px;
+        
+    }
+
+    .tilt-left {
+        left: 15%;
+        top: 35px;
+    }
+
+    .tilt-right {
+        right: 12%;
+        top: 95px;
+    }
+
+    .section {
+        padding-block: 45px;
+    }
+
+    .section-heading {
+        align-items: start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    .frame-grid,
+    .gallery-grid {
+        gap: 14px;
+    }
+
+    .frame-preview {
+        height: 205px;
+        padding: 15px 8px;
+    }
+
+    .preview-retro {
+        padding-inline: 26px;
+    }
+
+    .gallery-item .frame-preview {
+        height: 220px;
+    }
+
+    .gallery-item .btn {
+        align-self: stretch;
+    }
+
+    .filter-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin-inline: -15px;
+        padding: 2px 15px 8px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-row::-webkit-scrollbar {
+        display: none;
+    }
+
+    .filter-chip {
+        flex-shrink: 0;
+        min-height: 40px;
+    }
+
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .step-card {
+        min-height: 180px;
+        padding: 24px;
+    }
+
+    .cta {
+        margin-block: 50px;
+        padding: 35px 25px;
+    }
+
+    .cta h2 {
+        font-size: 32px;
+    }
+
+    .cta-doodle {
+        font-size: 75px;
+    }
+
+    .footer {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-links {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 12px 22px;
+    }
+
+    .footer small {
+        grid-column: auto;
+    }
+
+    .page-intro {
+        padding-block: 20px 30px;
+    }
+
+    .about-layout {
+        grid-template-columns: 1fr;
+        padding-block: 20px 30px;
+    }
+
+    .about-illustration {
+        height: 300px;
+        width: 300px;
+        margin-inline: auto
+    }
+
+    .about-camera img {
+        width: 190px;
+        height: 190px;
+    }
+
+    .about-copy h2 {
+        font-size: 28px;
+    }
+
+    .quote-band p {
+        font-size: 20px;
+    }
+
+    .studio-wrap,
+    .editor-page {
+        padding-block: 35px 60px;
+    }
+
+    .studio-title h1,
+    .editor-heading h1 {
+        font-size: 38px;
+    }
+
+    .camera-card,
+    .settings-card,
+    .result-preview,
+    .canvas-panel,
+    .result-photos,
+    .tools-panel {
+        padding: 14px;
+    }
+
+    .camera-stage {
+        aspect-ratio: 4 / 3;
+    }
+
+    .camera-actions {
+        flex-wrap: wrap;
+    }
+
+    .settings-card {
+        display: block;
+    }
+
+    .shot-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .preview-actions .btn {
+        flex: 1;
+    }
+
+    .success-page {
+        padding-block: 15px 60px;
+    }
+
+    .success-page h1 {
+        font-size: 42px;
+    }
+
+    .success-actions {
+        flex-direction: column;
+    }
+
+    .success-actions .btn {
+        width: 100%;
+    }
+}
+
+/* HP kecil (<= 420px) */
+@media (max-width: 420px) {
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero-art {
+        height: 330px;
+    }
+
+    .sample-strip {
+        width: 148px;
+        padding: 18px 16px 12px;
+    }
+
+    .tilt-right {
+        width: 138px;
+    }
+
+    .tilt-left {
+        left: 8%;
+    }
+
+    .tilt-right {
+        right: 6%;
+    }
+
+    .sample-photo {
+        height: 70px;
+        font-size: 28px;
+    }
+
+    .s1 {
+        font-size: 34px;
+    }
+
+    .sticker {
+        font-size: 42px;
+    }
+
+    .cta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cta-doodle {
+        align-self: flex-end;
+    }
+
+    .frame-preview {
+        height: 190px;
+    }
+
+    .gallery-item .frame-preview {
+        height: 205px;
+    }
+
+    .email-modal {
+        padding: 22px 16px;
+    }
+
+    .modal-backdrop {
+        padding: 12px;
+    }
+}
+
+/* HP sangat kecil (<= 360px) */
+@media (max-width: 360px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .studio-title h1,
+    .editor-heading h1 {
+        font-size: 32px;
+    }
+
+    .countdown {
+        font-size: 64px;
+    }
+}
+
+/* Perangkat dengan notch / safe area */
+@supports (padding: max(0px)) {
+    .site-header {
+        padding-left: max(16px, env(safe-area-inset-left));
+        padding-right: max(16px, env(safe-area-inset-right));
+    }
+
+    .footer {
+        padding-bottom: max(40px, calc(env(safe-area-inset-bottom) + 24px));
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE — SUPPORT / QRIS POPUP
+===================================================== */
+
+/* Pengaturan dasar pop-up */
+.support-modal-backdrop {
+    box-sizing: border-box;
+
+    padding: 15px;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.support-modal {
+    box-sizing: border-box;
+
+    width: min(460px, 100%);
+
+    max-height: calc(100dvh - 30px);
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    margin: auto;
+}
+
+/* Gambar QRIS */
+.qris-image-wrapper {
+    box-sizing: border-box;
+
+    width: min(240px, 100%);
+    aspect-ratio: 1 / 1;
+
+    display: grid;
+    place-items: center;
+
+    margin-inline: auto;
+
+    padding: 10px;
+}
+
+.qris-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+}
+
+/* =====================================================
+   TABLET DAN MOBILE (<= 600px)
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .support-modal-backdrop {
+        padding: 12px;
+    }
+
+    .support-modal {
+        width: 100%;
+
+        max-width: 460px;
+
+        max-height: calc(100dvh - 24px);
+
+        padding: 25px 20px 20px;
+
+        border-radius: 21px;
+    }
+
+    .support-modal-close {
+        top: 10px;
+        right: 12px;
+
+        width: 32px;
+        height: 32px;
+    }
+
+    .support-icon {
+        width: 45px;
+        height: 45px;
+
+        margin-bottom: 11px;
+
+        font-size: 25px;
+    }
+
+    .support-modal h2 {
+        font-size: clamp(23px, 6vw, 28px);
+        line-height: 1.35;
+    }
+
+    .support-modal > p {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .support-qris {
+        margin-top: 17px;
+        padding: 16px 12px;
+
+        border-radius: 15px;
+    }
+
+    .support-qris h3 {
+        font-size: 18px;
+    }
+
+    .support-qris > p {
+        font-size: 11px;
+    }
+
+    .qris-image-wrapper {
+        width: min(220px, 75vw);
+
+        padding: 9px;
+    }
+
+    .qris-caption {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    .support-modal .support-note {
+        margin-block: 14px;
+
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    .support-modal .btn {
+        min-height: 44px;
+    }
+}
+
+/* =====================================================
+   HP KECIL (<= 420px)
+===================================================== */
+
+@media (max-width: 420px) {
+
+    .support-modal-backdrop {
+        padding: 10px;
+    }
+
+    .support-modal {
+        max-height: calc(100dvh - 20px);
+
+        padding: 24px 16px 18px;
+
+        border-radius: 19px;
+    }
+
+    .support-modal h2 {
+        font-size: 24px;
+    }
+
+    .support-modal > p {
+        font-size: 11px;
+    }
+
+    .support-qris {
+        margin-top: 15px;
+        padding: 14px 10px;
+    }
+
+    .qris-image-wrapper {
+        width: min(200px, 72vw);
+
+        padding: 8px;
+    }
+
+    .support-modal .support-note {
+        font-size: 10px;
+    }
+}
+
+/* =====================================================
+   HP SANGAT KECIL (<= 360px)
+===================================================== */
+
+@media (max-width: 360px) {
+
+    .support-modal {
+        padding: 22px 13px 16px;
+    }
+
+    .support-modal h2 {
+        font-size: 21px;
+    }
+
+    .support-modal > p {
+        font-size: 10px;
+    }
+
+    .qris-image-wrapper {
+        width: min(180px, 70vw);
+    }
+
+    .support-modal .btn {
+        font-size: 12px;
+    }
+}
+
+/* =====================================================
+   LAYAR PENDEK / LANDSCAPE
+===================================================== */
+
+@media (max-height: 650px) {
+
+    .support-modal-backdrop {
+        align-items: start;
+    }
+
+    .support-modal {
+        margin-block: auto;
+        max-height: calc(100dvh - 24px);
+    }
+}
+
+/* Mengurangi animasi jika diminta perangkat */
+@media (prefers-reduced-motion: reduce) {
+
+    .support-modal {
+        animation: none;
+    }
+
+}

@@ -1,0 +1,1406 @@
+/* =====================================================
+   PHOTOCKREK — EDITOR PAGE
+===================================================== */
+
+.editor-page {
+    padding-block: 10px 20px;
+}
+
+.editor-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.editor-heading h1 {
+    font-size: clamp(32px, 5vw, 46px);
+}
+
+.editor-heading p {
+    max-width: 620px;
+    margin-inline: auto;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* =====================================================
+   MAIN LAYOUT
+===================================================== */
+
+.result-layout,
+.editor-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(290px, .8fr);
+    gap: 25px;
+    align-items: start;
+}
+
+/* =====================================================
+   PREVIEW PANEL
+===================================================== */
+
+.result-preview,
+.canvas-panel,
+.result-photos,
+.tools-panel {
+    min-width: 0;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: var(--shadow-soft);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+}
+
+/* Enhanced canvas panel — suasana "meja foto" */
+
+.canvas-panel {
+    background-color: rgba(252, 248, 245, .75);
+    background-image:
+        radial-gradient(circle, #eadfd8 1px, transparent 1.4px),
+        linear-gradient(145deg, rgba(255, 253, 251, .85) 0%, rgba(244, 236, 246, .75) 100%);
+    background-size: 18px 18px, 100% 100%;
+    border: 1px solid rgba(255, 255, 255, .85);
+    box-shadow:
+        0 12px 35px rgba(83, 58, 48, 0.07),
+        0 2px 8px rgba(83, 58, 48, 0.03);
+}
+
+/* Preview heading */
+
+.preview-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid #eee5df;
+}
+
+.preview-heading b {
+    font-size: 14px;
+    color: #443832;
+}
+
+.preview-heading span {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+
+    color: #b17b8d;
+
+    background: linear-gradient(135deg, #fdf0f4, #f3ecfb);
+
+    padding: 5px 10px;
+
+    border-radius: 999px;
+}
+
+/* Canvas */
+
+.result-preview canvas,
+.canvas-panel canvas {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+
+    height: auto;
+    max-height: 690px;
+
+    object-fit: contain;
+
+    margin: 18px auto;
+
+    border-radius: 5px;
+}
+
+.canvas-panel canvas {
+    background: #fffdfb;
+
+    box-shadow:
+        0 10px 28px rgba(70, 48, 40, 0.12),
+        0 2px 6px rgba(70, 48, 40, 0.06);
+
+    transition:
+        box-shadow .3s ease,
+        transform .3s ease;
+}
+
+.canvas-panel canvas:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 16px 36px rgba(70, 48, 40, 0.16),
+        0 4px 10px rgba(70, 48, 40, 0.08);
+}
+
+/* Preview dan Canvas Actions */
+
+.preview-actions,
+.canvas-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.preview-actions .btn,
+.canvas-actions .btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* =====================================================
+   RESULT PHOTOS
+===================================================== */
+
+.result-photos h2 {
+    font-size: 22px;
+    margin: 0 0 15px;
+}
+
+.result-photos h2 span {
+    font: 12px 'DM Sans', sans-serif;
+    color: #9a8e88;
+}
+
+.shot-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+}
+
+.shot-card {
+    min-width: 0;
+
+    border: 1px solid #eee7e2;
+    border-radius: 12px;
+
+    padding: 8px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+
+    font-size: 11px;
+}
+
+.shot-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+
+    object-fit: cover;
+
+    border-radius: 7px;
+}
+
+.shot-card .btn {
+    min-height: 30px;
+
+    padding: 5px;
+
+    font-size: 10px;
+}
+
+/* =====================================================
+   EDITOR TOOLS PANEL
+===================================================== */
+
+.tools-panel {
+    display: flex;
+    flex-direction: column;
+
+    gap: 19px;
+}
+
+.tool-group {
+    padding-bottom: 17px;
+
+    border-bottom: 1px solid #f0eae6;
+}
+
+.tool-group:last-of-type {
+    border-bottom: 0;
+}
+
+.tool-group h3 {
+    margin: 0 0 12px;
+
+    font-size: 13px;
+    letter-spacing: .2px;
+}
+
+/* Select and caption */
+
+.tool-group select,
+.caption-label input {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #e7ded8;
+    border-radius: 10px;
+    background: rgba(255, 253, 251, .9);
+    color: #292929;
+    font: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.tool-group select:focus,
+.caption-label input:focus {
+    border-color: #c58c9e;
+    box-shadow: 0 0 0 3px #f7dce566;
+}
+
+/* =====================================================
+   FILTER OPTIONS
+===================================================== */
+
+.filter-options,
+.color-options,
+.sticker-options {
+    display: flex;
+
+    gap: 7px;
+
+    flex-wrap: wrap;
+}
+
+.filter-option,
+.sticker-options button {
+    border: 1px solid #e9dfd8;
+    border-radius: 9px;
+
+    padding: 8px 10px;
+
+    background: rgba(255, 250, 246, .85);
+    color: #554b47;
+
+    font: inherit;
+    font-size: 10px;
+
+    cursor: pointer;
+
+    transition: .2s ease;
+}
+
+.filter-option:hover,
+.sticker-options button:hover {
+    border-color: #d5aab8;
+
+    transform: translateY(-1px);
+}
+
+.filter-option:focus-visible,
+.sticker-options button:focus-visible,
+.color-options button:focus-visible {
+    outline: 2px solid #c58c9e;
+    outline-offset: 2px;
+}
+
+.filter-option.active,
+.sticker-options button:active {
+    background: var(--pink);
+
+    border-color: #e5bdca;
+
+    color: #654451;
+
+    font-weight: 700;
+
+    box-shadow: 0 3px 8px rgba(189, 120, 144, 0.18);
+}
+
+/* =====================================================
+   COLOR OPTIONS
+===================================================== */
+
+.color-options {
+    align-items: center;
+
+    gap: 10px;
+}
+
+.color-options button {
+    position: relative;
+
+    width: 31px;
+    height: 31px;
+
+    padding: 0;
+
+    border: 1px solid #ded8d3;
+    border-radius: 50%;
+
+    background: var(--swatch);
+
+    cursor: pointer;
+
+    transition:
+        transform .2s,
+        outline .2s;
+}
+
+.color-options button:hover {
+    transform: scale(1.1);
+}
+
+.color-options button.active {
+    outline: 2px solid #b77f91;
+    outline-offset: 3px;
+}
+
+/* =====================================================
+   CAPTION
+===================================================== */
+
+.caption-label {
+    display: block;
+
+    margin-top: 14px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.caption-label input {
+    display: block;
+
+    margin-top: 7px;
+
+    box-sizing: border-box;
+}
+
+/* =====================================================
+   EDITOR BUTTONS
+===================================================== */
+
+.editor-buttons {
+    display: grid;
+
+    gap: 9px;
+}
+
+.editor-buttons .btn {
+    width: 100%;
+}
+
+/* =====================================================
+   EMAIL MODAL
+===================================================== */
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(40, 28, 34, .55);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.modal-backdrop[hidden] {
+    display: none;
+}
+
+.email-modal {
+    position: relative;
+    box-sizing: border-box;
+    width: min(560px, 100%);
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 30px;
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at 90% 0%, rgba(230, 225, 247, .8), transparent 50%),
+        radial-gradient(circle at 0% 100%, rgba(247, 220, 229, .7), transparent 50%),
+        var(--cream);
+    border: 1px solid rgba(255, 255, 255, .85);
+    box-shadow: 0 25px 90px #0003;
+}
+
+/* Close button */
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 17px;
+    border: 0;
+    background: none;
+    color: #554b47;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* Modal heading */
+
+.email-modal h2 {
+    margin: 8px 0;
+
+    font-size: 30px;
+}
+
+.email-modal > p {
+    color: var(--muted);
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Email form */
+
+.email-modal form {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+
+    margin-top: 22px;
+}
+
+.email-modal form label {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+
+    min-width: 0;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.email-modal label small {
+    color: #9b918c;
+
+    font-weight: 400;
+}
+
+.required {
+    color: #bd637e;
+}
+
+/* Email inputs */
+
+.email-modal form input,
+.email-modal form textarea {
+    display: block;
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    padding: 11px 12px;
+
+    border: 1px solid #e7ded8;
+    border-radius: 9px;
+
+    background: rgba(255, 255, 255, .9);
+    color: #292929;
+
+    font-family: inherit;
+    font-size: 12px;
+
+    outline: none;
+}
+
+.email-modal form input:focus,
+.email-modal form textarea:focus {
+    border-color: #c58c9e;
+
+    box-shadow:
+        0 0 0 3px #f7dce566;
+}
+
+.email-modal form textarea {
+    min-height: 90px;
+
+    resize: vertical;
+
+    line-height: 1.5;
+}
+
+/* Full-width elements */
+
+.email-modal form label:nth-of-type(3),
+.email-modal form label:nth-of-type(4),
+.email-thumb,
+.form-status,
+.email-modal form button[type="submit"] {
+    grid-column: 1 / -1;
+}
+
+/* =====================================================
+   EMAIL THUMBNAIL
+===================================================== */
+
+.email-thumb {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 10px;
+
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, .85);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.email-thumb > div {
+    display: grid;
+    flex-shrink: 0;
+
+    place-items: center;
+
+    width: 55px;
+    height: 55px;
+
+    overflow: hidden;
+
+    border-radius: 8px;
+
+    background: var(--pink);
+}
+
+.email-thumb img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.email-thumb small {
+    color: #8c817b;
+
+    font-weight: 400;
+}
+
+/* =====================================================
+   EMAIL STATUS
+===================================================== */
+
+.form-status {
+    min-height: 18px;
+
+    margin: 0;
+
+    color: #a04f66;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Submit button */
+
+.email-modal form button[type="submit"] {
+    width: 100%;
+
+    margin-top: 2px;
+}
+
+/* =====================================================
+   SUCCESS PAGE
+===================================================== */
+
+.success-page h1 {
+    font-size: 52px;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 900px) {
+    .result-layout,
+    .editor-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .tools-panel {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+
+    .editor-buttons {
+        grid-column: 1 / -1;
+    }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 520px) {
+    .editor-page {
+        padding-block: 15px 15px;
+    }
+
+    .canvas-panel,
+    .tools-panel,
+    .result-preview,
+    .result-photos {
+        padding: 14px;
+        border-radius: 15px;
+    }
+
+    .tools-panel {
+        display: flex;
+    }
+
+    .canvas-panel canvas {
+        margin-block: 14px;
+        border-radius: 4px;
+    }
+
+    /* 16px mencegah iOS memperbesar halaman saat input difokus. */
+    .tool-group select,
+    .caption-label input,
+    .email-modal form input,
+    .email-modal form textarea {
+        font-size: 16px;
+    }
+
+    .email-modal {
+        padding: 25px 20px;
+    }
+
+    .email-modal form {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .email-modal form label,
+    .email-modal form label:nth-of-type(3),
+    .email-modal form label:nth-of-type(4),
+    .email-thumb,
+    .form-status,
+    .email-modal form button[type="submit"] {
+        grid-column: 1;
+    }
+
+    .email-modal h2 {
+        font-size: 25px;
+    }
+}
+
+
+
+/* =====================================================
+   PHOTO ADJUSTMENTS — SLIDERS & FLIP / MIRROR
+===================================================== */
+
+.adjustment-controls {
+    display: grid;
+    gap: 15px;
+}
+
+.adjustment-control {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+}
+
+.adjustment-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #5d514c;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.adjustment-label output {
+    min-width: 48px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #fdf0f4, #f3ecfb);
+    color: #a66d82;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.adjustment-slider {
+    display: block;
+    width: 100%;
+    height: 22px;
+    margin: 0;
+    padding: 0;
+    accent-color: #bd7c91;
+    cursor: pointer;
+    background: transparent;
+    touch-action: pan-y;
+}
+
+.adjustment-slider:focus-visible {
+    outline: 2px solid #c58c9e;
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+
+.temperature-hint {
+    display: flex;
+    justify-content: space-between;
+    color: #9a8e88;
+    font-size: 9px;
+    line-height: 1.2;
+}
+
+.flip-mirror-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 40px;
+    margin-top: 16px;
+    padding: 9px 12px;
+    border: 1px solid #e5bdca;
+    border-radius: 10px;
+    background: rgba(255, 250, 246, .85);
+    color: #654451;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.flip-mirror-btn:hover {
+    border-color: #d5aab8;
+    background: #fdf0f4;
+}
+
+.flip-mirror-btn.active {
+    border-color: #bd7c91;
+    background: linear-gradient(135deg, #fbe3ec, #eee8fb);
+    color: #6e4354;
+    box-shadow: 0 3px 9px rgba(189, 120, 144, .16);
+}
+
+.flip-mirror-btn:focus-visible {
+    outline: 2px solid #c58c9e;
+    outline-offset: 3px;
+}
+
+.adjustment-note {
+    margin: 7px 0 0;
+    color: #8a817d;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+@media (max-width: 520px) {
+    .adjustment-controls {
+        gap: 17px;
+    }
+
+    .adjustment-slider {
+        height: 28px;
+    }
+
+    .flip-mirror-btn {
+        min-height: 44px;
+    }
+}
+
+
+
+/* =====================================================
+   PHOTOCKREK — SUPPORT / QRIS MODAL
+===================================================== */
+
+.support-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    background: rgba(40, 28, 34, .62);
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
+    overflow-y: auto;
+}
+
+.support-modal-backdrop[hidden] {
+    display: none !important;
+}
+
+.support-modal {
+    position: relative;
+    box-sizing: border-box;
+    width: min(460px, 100%);
+    max-height: 92vh;
+    max-height: 92dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 30px 28px 26px;
+    border-radius: 25px;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(230, 225, 247, .85), transparent 44%),
+        radial-gradient(circle at 0% 100%, rgba(247, 220, 229, .8), transparent 45%),
+        var(--cream);
+    border: 1px solid rgba(255, 255, 255, .9);
+    box-shadow: 0 25px 90px rgba(0, 0, 0, .25);
+    text-align: center;
+    animation: supportModalIn .35s ease;
+}
+
+@keyframes supportModalIn {
+    from { opacity: 0; transform: translateY(15px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.support-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .8);
+    color: #554b47;
+    font-family: Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1;
+    text-align: center;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+}
+
+.support-modal-close:hover {
+    background: #f7dce5;
+    color: #b77f91;
+    transform: none;
+}
+
+.support-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 13px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fce5ec, #e9e2fa);
+    color: #bd7890;
+    font-size: 29px;
+}
+
+.support-modal > .eyebrow {
+    display: block;
+    margin-bottom: 10px;
+    color: #b17b8d;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.support-modal h2 {
+    margin: 0 0 12px;
+    color: #443832;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(23px, 5vw, 29px);
+    line-height: 1.35;
+}
+
+.support-modal h2 em {
+    color: #b77f91;
+    font-weight: 500;
+}
+
+.support-modal > p {
+    max-width: 375px;
+    margin: 0 auto;
+    color: #796e68;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.support-qris {
+    margin-top: 22px;
+    padding: 20px 15px;
+    border: 1px solid rgba(220, 204, 205, .8);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .72);
+    box-shadow: 0 7px 22px rgba(90, 60, 60, .05);
+}
+
+.support-qris-label {
+    color: #b17b8d;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+.support-qris h3 {
+    margin: 7px 0 3px;
+    color: #443832;
+    font-family: 'Poppins', sans-serif;
+    font-size: 19px;
+}
+
+.support-qris > p {
+    margin: 0 0 14px;
+    color: #948780;
+    font-size: 11px;
+}
+
+.qris-image-wrapper {
+    display: grid;
+    place-items: center;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 10px;
+    border: 1px solid #eee7e2;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.qris-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.qris-caption {
+    display: block;
+    margin-top: 12px;
+    color: #8e817a;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.support-modal .support-note {
+    margin: 16px auto;
+    color: #8c7c77;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.support-modal .btn {
+    width: 100%;
+    min-height: 45px;
+    border-radius: 12px;
+}
+
+@media (max-width: 520px) {
+    .support-modal-backdrop {
+        padding: 12px;
+    }
+
+    .support-modal {
+        width: 100%;
+        padding: 27px 19px 21px;
+        border-radius: 21px;
+    }
+
+    .support-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 25px;
+    }
+
+    .support-modal > p {
+        font-size: 11px;
+    }
+
+    .support-qris {
+        margin-top: 17px;
+        padding: 16px 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .support-modal {
+        animation: none;
+    }
+}
+
+
+/* =====================================================
+   PHOTOCKREK — TOMBOL DOWNLOAD FOTO INDIVIDUAL
+   Tambahkan ke bagian paling bawah css/editor.css
+===================================================== */
+
+.shot-image-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 7px;
+    background: #f5eee9;
+}
+
+.shot-image-wrap img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+.shot-download-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 2;
+
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+    padding: 0;
+
+    color: #fff;
+    background: rgba(41, 41, 41, .78);
+    border: 1px solid rgba(255, 255, 255, .65);
+    border-radius: 50%;
+
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .18);
+
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.shot-download-btn svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.shot-download-btn:hover {
+    color: #fff;
+    background: #b56f85;
+    transform: translateY(-1px);
+}
+
+.shot-download-btn:focus-visible {
+    outline: 3px solid #e7a9bc;
+    outline-offset: 3px;
+}
+
+.shot-download-btn:active {
+    transform: scale(.95);
+}
+
+@media (max-width: 520px) {
+    .shot-download-btn {
+        top: 7px;
+        right: 7px;
+        width: 38px;
+        height: 38px;
+    }
+
+    .shot-download-btn svg {
+        width: 19px;
+        height: 19px;
+    }
+}
+
+/* =====================================================
+   PHOTOCKREK FEEDBACK MODAL
+===================================================== */
+
+.feedback-modal {
+    width: min(520px, 100%);
+}
+
+.feedback-eyebrow {
+    display: inline-block;
+    margin: 2px 0 8px;
+    color: #b56f85;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.feedback-modal h2 {
+    margin: 5px 28px 8px 0;
+    color: #3c3433;
+    font-size: clamp(24px, 4vw, 31px);
+    line-height: 1.2;
+}
+
+.feedback-modal > p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.feedback-modal form {
+    display: grid;
+    grid-template-columns: 1fr;
+
+    margin-top: 20px;
+}
+
+.feedback-rating-field {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.feedback-rating-field legend,
+.feedback-form-label {
+    margin-bottom: 8px;
+    color: #493f3d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.feedback-rating-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 3vw, 18px);
+    padding: 5px 0 0;
+}
+
+.feedback-star {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .55);
+    color: #d8cfd0;
+    font-size: 31px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color .18s ease, transform .18s ease, background .18s ease;
+}
+
+.feedback-star.is-active {
+    color: #e5a735;
+    background: rgba(248, 232, 166, .35);
+}
+
+.feedback-star:hover {
+    transform: translateY(-2px);
+}
+
+.feedback-star:focus-visible {
+    outline: 3px solid #e7a9bc;
+    outline-offset: 2px;
+}
+
+.feedback-rating-label {
+    margin: 7px 0 0;
+    color: #a45f78;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.feedback-form-label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.feedback-form-label small {
+    display: inline;
+    color: #9b918c;
+    font-weight: 400;
+}
+
+.feedback-modal form input[type="email"],
+.feedback-modal form textarea,
+.feedback-modal form select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid #e7ded8;
+    border-radius: 9px;
+    outline: none;
+    background: rgba(255, 255, 255, .92);
+    color: #292929;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.feedback-modal form input:focus,
+.feedback-modal form textarea:focus,
+.feedback-modal form select:focus {
+    border-color: #c58c9e;
+    box-shadow: 0 0 0 3px #f7dce566;
+}
+
+.feedback-modal form textarea {
+    min-height: 88px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.feedback-consent-block {
+    display: grid;
+    gap: 10px;
+    padding: 13px;
+    border: 1px solid rgba(197, 140, 158, .28);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, .52);
+}
+
+.feedback-checkbox {
+    display: grid !important;
+    grid-template-columns: 16px minmax(0, 1fr);
+    align-items: start;
+    column-gap: 10px !important;
+    color: #554b47;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    line-height: 1.6;
+    cursor: pointer;
+    min-width: 0;
+}
+
+.feedback-checkbox input {
+    width: 16px;
+    height: 16px;
+    margin: 2px 0 0;
+    accent-color: #b56f85;
+    cursor: pointer;
+}
+
+.feedback-checkbox span {
+    display: block;
+    min-width: 0;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+}
+
+.feedback-privacy-note {
+    color: #8c817b;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.feedback-honeypot {
+    position: absolute !important;
+    left: -10000px !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+}
+
+.feedback-actions {
+    display: grid;
+    
+    gap: 10px;
+}
+
+.feedback-actions .btn {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    justify-content: center;
+}
+
+.feedback-actions .btn:disabled {
+    cursor: wait;
+    opacity: .65;
+}
+
+body.feedback-modal-open {
+    overflow: hidden;
+}
+
+@media (max-width: 520px) {
+    .feedback-modal {
+        padding: 25px 20px;
+        border-radius: 18px;
+    }
+
+    .feedback-star {
+        width: 38px;
+        height: 38px;
+        font-size: 28px;
+    }
+
+    .feedback-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================================
+   PHOTOCKREK — SUCCESS PAGE ACTIONS
+===================================================== */
+
+.success-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.success-actions button {
+    cursor: pointer;
+}
+
+.success-actions .btn {
+    min-width: 150px;
+}
+
+@media (max-width: 520px) {
+    .success-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .success-actions .btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .success-actions .text-link {
+        text-align: center;
+    }
+}
