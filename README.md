@@ -7,6 +7,10 @@
   Ambil foto langsung dari browser, susun menjadi strip foto, lalu unduh atau kirim hasilnya lewat email.
 </p>
 
+<p align="center">
+  <a href="https://photockrek.lovestoblog.com/"><strong>Buka PhotoCkrek</strong></a>
+</p>
+
 ## Fitur utama
 
 - **Studio foto** — Ambil 3, 4, atau 6 foto dengan hitung mundur 3, 5, atau 10 detik. Ganti kamera jika perangkat mendukungnya.
